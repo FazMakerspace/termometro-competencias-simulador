@@ -1,0 +1,44 @@
+{
+ "eixo_porta": [
+  0,
+  -75.5,
+  -14.5
+ ],
+ "ang_porta": 90,
+ "curso_lingueta": 10.0,
+ "ancora_mola": [
+  0,
+  104.0,
+  -16.5
+ ],
+ "mola_fechada": 28.0,
+ "mola_aberta": 18.0,
+ "curso_gaveta": 150.0,
+ "cordao_A": [
+  0.0,
+  78.5,
+  -16.5
+ ],
+ "cordao_B": [
+  0.0,
+  72.0,
+  -18.5
+ ],
+ "furo_parede": [
+  0,
+  320.0,
+  -17.5
+ ],
+ "abertura": 130.0,
+ "r_livre": 94.11999999999999,
+ "d_bola": 55.0,
+ "z_fundo": 0.0,
+ "z_porta": -12.0,
+ "z_gaveta": -15.5,
+ "h_tubo": 300.0,
+ "z_tubo": 15.0,
+ "y_parede": 314.0,
+ "z_tampa_baixo": -35.3,
+ "z_boca": 64.7,
+ "borda_gaveta": 80.0
+}

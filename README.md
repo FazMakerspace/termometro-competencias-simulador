@@ -7,4 +7,7 @@ Abrir: https://fazmakerspace.github.io/termometro-competencias-simulador/
 Visualizador da montagem do copo (encaixe ETA V2g: tubo, luva, copo, anel, tampo, Fundo do Copo e parafusos, com corte e animação da baioneta):
 https://fazmakerspace.github.io/termometro-competencias-simulador/encaixe/
 
-Simulador em arquivo único (`index.html`); visualizador em `encaixe/` (STLs em `encaixe/stl/`). As bibliotecas vêm do jsDelivr (three.js 0.160.0, polygon-clipping 0.15.7).
+Visualizador do alçapão no fundo do copo (V1, teste: portinhola com lingueta × gaveta em trilhos, com animação das bolinhas):
+https://fazmakerspace.github.io/termometro-competencias-simulador/alcapao/
+
+Simulador em arquivo único (`index.html`); visualizadores em `encaixe/` e `alcapao/` (STLs em `stl/` de cada um). As bibliotecas vêm do jsDelivr (three.js 0.160.0, polygon-clipping 0.15.7).
