@@ -38,9 +38,10 @@
 <body>
 <div class="wrap">
   <h1>OS-2026-0857 · Mobiliário Termômetro das Competências — caixa de MDF + estrutura</h1>
-  <div class="gerado"><!--carimbo-->Gerado em 02/12/2026 às 09:15<!--/carimbo--></div>
+  <div class="gerado"><!--carimbo-->Gerado em 19/12/2026 às 09:38<!--/carimbo--></div>
   <div class="sub">Caixa de MDF aberta em cima, faces aparafusadas numa estrutura interna de tubo de alumínio 19×19 mm
-  com conectores de PETG (3 eixos nos cantos, T nos reforços). Arraste para girar, roda/pinça para zoom, botão direito/dois dedos ou setas do teclado para mover.
+  com conectores de PETG (3 eixos nos cantos, T nos reforços). Como executado (19/12/2026): tampa articulada por dobradiças invisíveis na face de trás,
+  embutidas em sarrafo de pinus 50×20 mm; berços guiados por trilhos de MDF colados nas paredes. Arraste para girar, roda/pinça para zoom, botão direito/dois dedos ou setas do teclado para mover.
   Eixos: X = largura, Y = profundidade, Z = altura; origem no canto inferior esquerdo da frente.</div>
   <div class="grid">
     <div class="card">
@@ -77,13 +78,15 @@
         <label class="cb"><input type="checkbox" id="cSup" checked> suporte intermediário</label>
         <label class="cb"><input type="checkbox" id="cTop"> trava superior (a definir)</label>
         <label class="cb"><input type="checkbox" id="cPino" checked> pinos</label>
-        <label class="cb"><input type="checkbox" id="cFundo" checked> placa de posicionamento</label>
+        <label class="cb"><input type="checkbox" id="cFundo" checked> trilhos dos berços</label>
+        <label class="cb"><input type="checkbox" id="cPinus" checked> sarrafos de pinus</label>
+        <label class="cb"><input type="checkbox" id="cDob" checked> dobradiças</label>
         <label class="cb"><input type="checkbox" id="cTampa" checked> tampa</label>
         <label class="cb"><input type="checkbox" id="cCopo" checked> copos</label>
         <input type="range" id="rCopo" min="0.1" max="1" step="0.05" value="0.55" title="opacidade dos copos">
         <label class="cb"><input type="checkbox" id="cAnel" checked> anéis de acabamento</label>
         <input type="range" id="rAnel" min="0.1" max="1" step="0.05" value="0.5" title="opacidade dos anéis">
-        <select id="sTampa"><option value="local">tampa no local</option><option value="baixo">tampa embaixo (caixa sobre ela)</option><option value="alta">tampa a 50 cm</option></select>
+        <select id="sTampa"><option value="local">tampa fechada</option><option value="aberta">tampa aberta (100°)</option><option value="alta">tampa a 50 cm (explodida)</option></select>
       </div>
       <h2>Peças do suporte (impressão 3D) <button id="bEnq" style="margin-left:8px">enquadrar</button></h2>
       <div id="vistaPecas"></div>
@@ -101,7 +104,7 @@
       <div class="ctl">tubos de acrílico: comprimento <input type="number" id="pAL" step="10"> Ø externo <input type="number" id="pAD" step="1"> parede <input type="number" id="pAE" step="0.5"> folga mínima <input type="number" id="pAG" step="1"></div>
       <div class="ctl">suportes: estações <input type="number" id="pSN" step="1" min="2" max="8"> largura da placa <input type="number" id="pSE" step="1"> forro EVA <input type="number" id="pEV" step="0.5">
         seção mínima <input type="number" id="pPM" step="1"> placa cega <input type="number" id="pCB" step="1"> fillet (sem uso na V2b) <input type="number" id="pRF" step="1"></div>
-      <div class="ctl">placa de posicionamento (fundo) <input type="number" id="pPF" step="1"> <span class="k">0 = sem placa</span></div>
+      <div class="ctl">placa de posicionamento (fundo) <input type="number" id="pPF" step="1"> <span class="k">0 = sem placa (executado: trilhos nas paredes no lugar dela)</span></div>
       <div class="ctl">pinos de encaixe: Ø <input type="number" id="pPD" step="1"> comprimento <input type="number" id="pPL" step="1"> <span class="k">cavilha / barra roscada</span></div>
       <div class="ctl">tampa: altura <input type="number" id="pLH" step="5"> furos: Ø <input type="number" id="pFD" step="1"> passo <input type="number" id="pFP" step="5"></div>
       <div class="ctl">copos: folga no Ø <input type="number" id="pCF" step="0.5"> altura interna <input type="number" id="pCI" step="5"> aba <input type="number" id="pCA" step="1">
@@ -113,7 +116,7 @@
       <div class="info k" id="aviso"></div>
       <h2>Chapas de MDF</h2>
       <table id="tMdf"></table>
-      <h2>Tubos de alumínio (lista de corte)</h2>
+      <h2>Tubos de alumínio e sarrafos (lista de corte)</h2>
       <table id="tTubos"></table>
       <h2>Conectores PETG</h2>
       <table id="tCon"></table>
@@ -127,7 +130,12 @@
         fixado na face do tubo, com parafuso autobrocante (desligue "tubos" para ver os espigões).
         Conector 3 eixos representado como nó de 19 mm (geometria real a definir); o tubo termina na face do nó.
         Tubos de acrílico encostados no lado esquerdo; suportes das pontas com placa cega do lado de fora (trava axial).
-        Placa de posicionamento no vão entre os tubos de baixo da estrutura, com furos passantes onde encaixam os pés dos suportes inferiores.
+        Berços guiados por trilhos de MDF colados nas paredes da frente e de trás, um par por berço, com 1 mm de folga de cada lado
+        (seção 6 × 35 mm e altura dos trilhos são ilustrativas, a confirmar). A placa de posicionamento do projeto original não foi usada.
+        Aresta de trás (oposta aos cestos): na caixa e na tampa o tubo de alumínio deu lugar a um sarrafo de pinus 50 × 20 mm (26 mm com o MDF),
+        onde ficam embutidas as dobradiças invisíveis (tipo SOSS), em recorte rente à face de fora do sarrafo, fechado pelo MDF da traseira.
+        A tampa abre pela frente; as quinas de trás do MDF levam chanfro de ~2 mm (não desenhado) para o giro. Modelo, quantidade (3 desenhadas)
+        e posição das dobradiças, e a ligação do sarrafo às colunas, são supostos.
         Tampa: caixa invertida com a mesma planta, tubos nas 12 arestas internas; os tubos de baixo descem o rebaixo abaixo das chapas,
         encaixam na boca da caixa e apoiam nos tubos da borda dela. Espaçadores impressos (40 mm, a desenhar) no lugar dos reforços.
         Tampo da tampa com 5 furos em linha no meio da profundidade; copos impressos com Ø externo = Ø do furo, topo rente ao tampo,
@@ -154,10 +162,10 @@ import pc from 'polygon-clipping';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 
 const PADRAO = { W:1500, H:530, D:640, T:6, P:19, N:2, R:6,
-                 AL:1000, AD:200, AE:4, AG:20, SN:4, SE:30, EV:3, PM:20, CB:4, PF:6, RF:30, LH:100,
+                 AL:1000, AD:200, AE:4, AG:20, SN:4, SE:30, EV:3, PM:20, CB:4, PF:0, RF:30, LH:100,
                  PD:8, PL:30, FD:210, FP:300, CF:1, CI:70, CA:20, AR:15, NF:4, FF:4,
                  BD:55, BN:120, BV:30, BS:78557 };
-const CHAVE = 'termometro-mobiliario-v12';  // nova chave: valem os padrões atuais
+const CHAVE = 'termometro-mobiliario-v13';  // nova chave: valem os padrões atuais
 const BASE_SUP = 20;      // material do suporte abaixo dos tubos de baixo
 const FOLGA_LAT = 8;      // do suporte até a face dos tubos da estrutura (frente/trás)
 const MARGEM_FUNDO = 10;  // da borda da placa de posicionamento até o suporte da ponta
@@ -166,6 +174,14 @@ const ESP_PAREDE = 1;   // parede do tubo; o espigão entra no furo interno
 const ESP_COMPR = 30;   // comprimento do espigão dentro da coluna (protótipo a medir)
 const ESPAC_L = 40;     // largura (em X) do espaçador impresso da tampa
 const POS_TAMPA_ALTA = 500;  // tampa suspensa: borda de baixo 50 cm acima da caixa
+// como executado (19/12/2026): sarrafo de pinus no lugar do tubo de alumínio da aresta de trás
+// (caixa e tampa), dobradiças invisíveis embutidas nele, trilhos de MDF para os berços
+const SARR_E = 20, SARR_H = 50;   // sarrafo: espessura (Y) × altura (Z)
+const DOB_L = 95, DOB_E = 16, DOB_P = 25;  // dobradiça (ilustrativa): comprimento (X), espessura (Y), profundidade em cada sarrafo (Z)
+const DOB_X = [0.14, 0.5, 0.86];  // posição das dobradiças, fração da largura (quantidade suposta)
+const EIXO_DOB = 1.7;    // eixo efetivo do giro, a partir da face de fora da traseira (chanfro de 2 mm)
+const ABERTURA = 100;    // graus, tampa aberta
+const TRILHO_E = 6, TRILHO_L = 35, FOLGA_TRILHO = 1;  // trilho de MDF: espessura (X) × largura (Y); folga até o berço
 // competências: tubo 1 a 5, na ordem, com a cor padronizada das bolinhas e da plaqueta
 const COMPETENCIAS = ['ADAPTABILIDADE', 'COLABORAÇÃO', 'INOVAÇÃO', 'ORIENTAÇÃO PARA RESULTADOS', 'LIDERANÇA PELO EXEMPLO'];
 const CORES_BOLAS = [['adaptabilidade', 0x043d8c], ['colaboracao', 0x00c8f0], ['inovacao', 0x6789b7],
@@ -206,8 +222,11 @@ function pecas(p) {
   for (let k = 1; k <= N; k++) xr.push(xa + P + k * vao + (k - 1) * P);
 
   // tubos ao longo de X (frente/trás, embaixo/em cima), inteiros entre os cantos
+  // aresta de cima da traseira: sarrafo de pinus no lugar do tubo (topo na mesma cota)
+  const zs = H - p.R - SARR_H;
   for (const y of [ya, yb]) for (const z of [za, zb])
-    add('tubo', 'Tubo X', xa + P, y, z, xb - xa - P, P, P);
+    if (y === yb && z === zb) add('pinus', 'Sarrafo de pinus (traseira)', xa + P, D - T - SARR_E, zs, xb - xa - P, SARR_E, SARR_H);
+    else add('tubo', 'Tubo X', xa + P, y, z, xb - xa - P, P, P);
   // tubos ao longo de Y (laterais, embaixo/em cima)
   for (const x of [xa, xb]) for (const z of [za, zb])
     add('tubo', 'Tubo Y', x, ya + P, z, P, yb - ya - P, P);
@@ -218,10 +237,18 @@ function pecas(p) {
   // espigão fixado na face do tubo X que entra na ponta da coluna (dimensões a confirmar)
   const ei = P - 2 * ESP_PAREDE, ec = ESP_COMPR;
   for (const y of [ya, yb]) for (const x of xr) {
-    add('tubo', 'Coluna de reforço', x, y, za + P, P, P, zb - za - P);
+    const zc = y === yb ? zs : zb;   // atrás, a coluna para embaixo do sarrafo
+    add('tubo', 'Coluna de reforço', x, y, za + P, P, P, zc - za - P);
     add('conT', 'Conector T (espigão)', x + ESP_PAREDE, y + ESP_PAREDE, za + P, ei, ei, ec);
-    add('conT', 'Conector T (espigão)', x + ESP_PAREDE, y + ESP_PAREDE, zb - ec, ei, ei, ec);
+    add('conT', 'Conector T (espigão)', x + ESP_PAREDE, y + ESP_PAREDE, zc - ec, ei, ei, ec);
   }
+
+  // dobradiças invisíveis: metade do corpo em cada sarrafo, rente à face de fora dele
+  const xd = DOB_X.map(f => W * f - DOB_L / 2);
+  for (const x of xd) add('dob', 'Dobradiça invisível', x, D - T - DOB_E, H - p.R - DOB_P, DOB_L, DOB_E + 0.2, DOB_P + 0.3);
+  // trilhos dos berços: par de réguas verticais de MDF em cada parede (frente e trás), de cada lado do berço
+  for (const e of arranjo(p).est) for (const x of [e.xa - FOLGA_TRILHO - TRILHO_E, e.xb + FOLGA_TRILHO])
+    for (const y of [T, D - T - TRILHO_L]) add('trilho', 'Trilho de MDF', x, y, za + P, TRILHO_E, TRILHO_L, zs - za - P);
 
   // tampa: caixa invertida W × D × LH, em coordenadas próprias (z = 0 na borda de baixo
   // das chapas). Os tubos de baixo descem R abaixo das chapas e encaixam no rebaixo da
@@ -237,13 +264,16 @@ function pecas(p) {
   for (const x of [xa, xb]) for (const y of [ya, yb]) for (const z of [ta, tb])
     add('con3', 'Conector 3 eixos', x, y, z, P, P, P);
   for (const y of [ya, yb]) for (const z of [ta, tb])
-    add('tubo', 'Tampa — Tubo X', xa + P, y, z, xb - xa - P, P, P);
+    if (y === yb && z === ta) add('pinus', 'Tampa — Sarrafo de pinus (traseira)', xa + P, D - T - SARR_E, ta, xb - xa - P, SARR_E, SARR_H);
+    else add('tubo', 'Tampa — Tubo X', xa + P, y, z, xb - xa - P, P, P);
   for (const x of [xa, xb]) for (const z of [ta, tb])
     add('tubo', 'Tampa — Tubo Y', x, ya + P, z, P, yb - ya - P, P);
   for (const x of [xa, xb]) for (const y of [ya, yb])
     add('tubo', 'Tampa — Coluna de canto', x, y, ta + P, P, P, tb - ta - P);
   for (const y of [ya, yb]) for (const x of xr)
-    add('esp', 'Espaçador da tampa (a desenhar)', x + P / 2 - ESPAC_L / 2, y, ta + P, ESPAC_L, P, tb - ta - P);
+    if (y === yb) { if (tb > ta + SARR_H) add('esp', 'Espaçador da tampa (a desenhar)', x + P / 2 - ESPAC_L / 2, y, ta + SARR_H, ESPAC_L, P, tb - ta - SARR_H); }
+    else add('esp', 'Espaçador da tampa (a desenhar)', x + P / 2 - ESPAC_L / 2, y, ta + P, ESPAC_L, P, tb - ta - P);
+  for (const x of xd) add('dob', 'Dobradiça invisível', x, D - T - DOB_E, ta - 0.3, DOB_L, DOB_E + 0.2, DOB_P + 0.3);
   for (let i = n0; i < L.length; i++) L[i].tampa = true;
   return L;
 }
@@ -359,11 +389,11 @@ sol.position.set(-1, -2, 3);
 scene.add(sol);
 
 const grupos = { mdf: new THREE.Group(), tubo: new THREE.Group(), con: new THREE.Group(),
-                 acr: new THREE.Group(), inf: new THREE.Group(), sup: new THREE.Group(), top: new THREE.Group(), fundo: new THREE.Group(), pino: new THREE.Group() };
+                 acr: new THREE.Group(), inf: new THREE.Group(), sup: new THREE.Group(), top: new THREE.Group(), fundo: new THREE.Group(), pino: new THREE.Group(), pinus: new THREE.Group(), dob: new THREE.Group(), elos: new THREE.Group() };
 const raizCaixa = new THREE.Group(), raizTampa = new THREE.Group();
 scene.add(raizCaixa, raizTampa);
 Object.values(grupos).forEach(g => raizCaixa.add(g));
-const gTampa = { mdf: new THREE.Group(), tubo: new THREE.Group(), con: new THREE.Group(), esp: new THREE.Group(), copo: new THREE.Group(), anel: new THREE.Group(), paraf: new THREE.Group(), acrV: new THREE.Group(), bolas: new THREE.Group() };
+const gTampa = { mdf: new THREE.Group(), tubo: new THREE.Group(), con: new THREE.Group(), esp: new THREE.Group(), copo: new THREE.Group(), anel: new THREE.Group(), paraf: new THREE.Group(), acrV: new THREE.Group(), bolas: new THREE.Group(), pinus: new THREE.Group(), dob: new THREE.Group() };
 Object.values(gTampa).forEach(g => raizTampa.add(g));
 let objFrente = [];
 let posTampa = 'local';
@@ -385,6 +415,10 @@ const matPino = new THREE.MeshStandardMaterial({ color: 0x9a9da3, roughness: 0.4
 const matCopo = new THREE.MeshStandardMaterial({ color: 0xf2a65a, roughness: 0.6, side: THREE.DoubleSide, transparent: true, opacity: 0.55, depthWrite: false });
 const matArestaCopo = new THREE.LineBasicMaterial({ color: 0x3a2410, transparent: true, opacity: 0.8 });
 const matAnel = new THREE.MeshStandardMaterial({ color: 0xe0e0e0, roughness: 0.5, side: THREE.DoubleSide, transparent: true, opacity: 0.5, depthWrite: false });
+const matPinus = new THREE.MeshStandardMaterial({ color: 0xe3c58e, roughness: 0.85, side: THREE.DoubleSide });
+const matDob = new THREE.MeshStandardMaterial({ color: 0x8d9198, roughness: 0.35, metalness: 0.7, side: THREE.DoubleSide });
+const GK = g => ({ mdf: 'mdf', tubo: 'tubo', esp: 'esp', trilho: 'fundo', pinus: 'pinus', dob: 'dob' })[g] || 'con';
+const MAT_GK = { mdf: matMdf, tubo: matTubo, esp: matEsp, fundo: matFundo, pinus: matPinus, dob: matDob, con: matCon };
 const NIVEIS = [['inf', matInf], ['sup', matSup], ['top', matTop]];
 // placa: forma (u, v) = (Y − D/2, Z) extrudada ao longo de X
 const BASE_PLACA = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0));
@@ -604,7 +638,7 @@ function montar() {
   Object.values(gTampa).forEach(limpar);
   objFrente = [];
   for (const q of pecas(par)) {
-    const mat = q.grupo === 'mdf' ? matMdf : q.grupo === 'tubo' ? matTubo : q.grupo === 'esp' ? matEsp : matCon;
+    const gk = GK(q.grupo), mat = MAT_GK[gk];
     let geo, m;
     if (q.nome === 'Tampa — Topo' && par.FD > 0) {
       // tampo com os furos dos copos
@@ -624,7 +658,6 @@ function montar() {
     }
     m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 20), matAresta));
     if (q.grupo === 'mdf') m.renderOrder = 1;
-    const gk = q.grupo === 'mdf' || q.grupo === 'tubo' || q.grupo === 'esp' ? q.grupo : 'con';
     (q.tampa ? gTampa : grupos)[gk].add(m);
     if (/Frente$/.test(q.nome)) objFrente.push(m);
   }
@@ -754,6 +787,8 @@ function visibilidade() {
   grupos.sup.visible = cSup.checked;
   grupos.top.visible = cTop.checked;
   grupos.fundo.visible = cFundo.checked;
+  grupos.pinus.visible = gTampa.pinus.visible = cPinus.checked;
+  grupos.dob.visible = gTampa.dob.visible = cDob.checked;
   grupos.pino.visible = cPino.checked;
   gTampa.copo.visible = cCopo.checked;
   gTampa.anel.visible = cAnel.checked;
@@ -782,13 +817,32 @@ function visibilidade() {
   matMdf.needsUpdate = true;
 }
 
-// posição da tampa: no local (fechando a caixa), embaixo (caixa apoiada sobre a tampa)
-// ou suspensa POS_TAMPA_ALTA acima da caixa
+// posição da tampa: fechada, aberta (girada ABERTURA graus em torno do eixo das dobradiças,
+// na face de trás) ou suspensa POS_TAMPA_ALTA acima da caixa (vista explodida)
 function posicionarTampa() {
-  const { H, R, LH } = par;
+  const { H, D, W, T, R } = par;
   const pos = cMontada.checked ? 'local' : posTampa;
-  raizCaixa.position.z = pos === 'baixo' ? R + LH : 0;
-  raizTampa.position.z = pos === 'baixo' ? R : pos === 'alta' ? H + POS_TAMPA_ALTA : H;
+  const aberta = pos === 'aberta', th = aberta ? ABERTURA * Math.PI / 180 : 0, yp = D - EIXO_DOB;
+  raizTampa.rotation.x = -th;
+  raizTampa.position.set(0, yp - yp * Math.cos(th), (pos === 'alta' ? H + POS_TAMPA_ALTA : H) + yp * Math.sin(th));
+  // elos das dobradiças, só com a tampa aberta (esquemáticos)
+  limpar(grupos.elos);
+  grupos.elos.visible = aberta && cDob.checked && cTampa.checked;
+  if (aberta) {
+    raizTampa.updateMatrix();
+    const yb = D - T - DOB_E / 2;
+    for (const f of DOB_X) for (const dx of [-DOB_L / 3, 0, DOB_L / 3]) {
+      const x = W * f + dx;
+      const pa = new THREE.Vector3(x, yb, H - R), pm = new THREE.Vector3(x, D + 4, H + 8);
+      const pb = new THREE.Vector3(x, yb, -R).applyMatrix4(raizTampa.matrix);
+      for (const [a, b] of [[pa, pm], [pm, pb]]) {
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, a.distanceTo(b), 12), matDob);
+        m.position.copy(a).add(b).multiplyScalar(0.5);
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+        grupos.elos.add(m);
+      }
+    }
+  }
 }
 
 // ------------------------------------------------------------ seções do corte
@@ -848,12 +902,12 @@ function atualizarCapas() {
   const lado = +sCorte.value, x = +rCorte.value, xc = x + lado * 0.2;  // um pouco para o lado que fica
   const dentro = (a, b) => x > a && x < b;
   const montada = cMontada.checked;
-  const COR_GRUPO = { mdf: montada ? new THREE.Color(corMontada.value).getHex() : COR.mdf, tubo: COR.tubo, con: COR.con, esp: 0xe8d36a };
+  const COR_GRUPO = { mdf: montada ? new THREE.Color(corMontada.value).getHex() : COR.mdf, tubo: COR.tubo, con: COR.con, esp: 0xe8d36a, fundo: 0xa8865c, pinus: 0xe3c58e, dob: 0x8d9198 };
 
   // chapas, tubos, conectores e espaçadores (caixas alinhadas aos eixos)
   for (const q of pecas(par)) {
     if (!dentro(q.x0, q.x0 + q.dx)) continue;
-    const gk = q.grupo === 'mdf' || q.grupo === 'tubo' || q.grupo === 'esp' ? q.grupo : 'con';
+    const gk = GK(q.grupo);
     let mp = pc.union(RET(q.y0, q.z0, q.y0 + q.dy, q.z0 + q.dz));
     if (q.nome === 'Tampa — Topo' && par.FD > 0) {
       const furos = furosTampa(par).filter(c => Math.abs(x - c.x) < par.FD / 2).map(c => {
@@ -1057,6 +1111,11 @@ function tabelas() {
     const Af = arranjo(par), m2 = areaMulti(Af.fundo) / 1e6; area += m2;
     html += `<tr><td>Placa de posicionamento (${f0(par.PF)} mm, recortada)</td><td>1</td><td>${f0(Af.xp1 - par.T - par.P)} × ${f0(par.D - 2 * par.T - 2 * par.P)}</td><td>${f2(m2)}</td></tr>`;
   }
+  const tr = L.filter(q => q.grupo === 'trilho');
+  if (tr.length) {
+    const m2 = tr.length * tr[0].dy * tr[0].dz / 1e6; area += m2;
+    html += `<tr><td>Trilho dos berços (MDF ${f0(tr[0].dx)} mm, medidas a confirmar)</td><td>${tr.length}</td><td>${f0(tr[0].dz)} × ${f0(tr[0].dy)}</td><td>${f2(m2)}</td></tr>`;
+  }
   html += `<tr class="tot"><td>total</td><td></td><td></td><td>${f2(area)}</td></tr>`;
   tMdf.innerHTML = html;
 
@@ -1075,6 +1134,9 @@ function tabelas() {
     html += `<tr><td>${t.nome}</td><td>${t.n}</td><td>${f0(t.c)}</td><td>${f2(m)}</td></tr>`;
   }
   html += `<tr class="tot"><td>total (${par.P}×${par.P})</td><td>${ntub}</td><td></td><td>${f2(tot)}</td></tr>`;
+  for (const q of L.filter(q => q.grupo === 'pinus'))
+    html += `<tr><td>${q.nome}, ${SARR_H} × ${SARR_E}</td><td>1</td><td>${f0(q.dx)}</td><td>${f2(q.dx / 1000)}</td></tr>`;
+  html += `<tr><td>Dobradiça invisível (tipo SOSS; modelo e quantidade a confirmar)</td><td>${DOB_X.length}</td><td></td><td></td></tr>`;
   tTubos.innerHTML = html;
 
   const n3 = L.filter(q => q.grupo === 'con3').length, nT = L.filter(q => q.grupo === 'conT').length;
@@ -1233,7 +1295,7 @@ for (const id of Object.keys(campos)) document.getElementById(id).addEventListen
 sTampa.value = posTampa;
 sTampa.onchange = () => { posTampa = sTampa.value; try { localStorage.setItem(CHAVE + '-tampa', posTampa); } catch (e) {} posicionarTampa(); };
 bReset.onclick = () => { par = { ...PADRAO }; escreverCampos(); lerCampos(); vista('iso'); };
-for (const id of ['cMdf', 'cFrente', 'cTubos', 'cCon', 'cAcr', 'cInf', 'cSup', 'cTop', 'cPino', 'cFundo', 'cTampa', 'cCopo', 'cAnel', 'rAlpha', 'rCopo', 'rAnel'])
+for (const id of ['cMdf', 'cFrente', 'cTubos', 'cCon', 'cAcr', 'cInf', 'cSup', 'cTop', 'cPino', 'cFundo', 'cPinus', 'cDob', 'cTampa', 'cCopo', 'cAnel', 'rAlpha', 'rCopo', 'rAnel'])
   document.getElementById(id).addEventListener('input', visibilidade);
 document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => vista(b.dataset.v));
 rCorte.addEventListener('input', () => aplicarCorte('r'));
@@ -1292,7 +1354,7 @@ function exportarGLB() {
     // nomes dos materiais para o Blender (os copos das pontas usam clones do material do copo)
     const nomes = [[matMdf, 'MDF'], [matAcr, 'acrilico'], [matCopo, 'copo_PETG'], [matAnel, 'anel_acabamento'],
       [matTubo, 'aluminio'], [matCon, 'conector_PETG'], [matInf, 'suporte_inferior'], [matSup, 'suporte_intermediario'],
-      [matTop, 'suporte_superior'], [matEva, 'EVA'], [matFundo, 'MDF_posicionamento'], [matPino, 'pino_metal'], [matEsp, 'espacador_PETG']];
+      [matTop, 'suporte_superior'], [matEva, 'EVA'], [matFundo, 'MDF_trilhos'], [matPino, 'pino_metal'], [matEsp, 'espacador_PETG'], [matPinus, 'pinus'], [matDob, 'dobradica']];
     for (const [m, n] of nomes) m.name = n;
     raiz.traverse(o => { if (o.isMesh && !o.material.name) o.material.name = 'copo_PETG'; });  // clones com plano de recorte
     const fim = () => { scene.add(raizCaixa, raizTampa); scene.remove(raiz); escondidos.forEach(o => { o.visible = true; }); };
